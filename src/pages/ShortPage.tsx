@@ -149,6 +149,15 @@ export const ShortPage: React.FC<ShortPageProps> = ({ webglFallback = false }) =
                   <span>LinkedIn</span>
                   <ArrowUpRightIcon />
                 </a>
+                <a
+                  href={IDENTITY.contact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-graphite hover:text-ink transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRightIcon />
+                </a>
                 {!webglFallback && (
                   <Link
                     to="/"
@@ -434,6 +443,15 @@ export const ShortPage: React.FC<ShortPageProps> = ({ webglFallback = false }) =
               className="inline-flex items-center gap-1 text-graphite hover:text-ink transition-colors"
             >
               <span>LinkedIn</span>
+              <ArrowUpRightIcon />
+            </a>
+            <a
+              href={IDENTITY.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-graphite hover:text-ink transition-colors"
+            >
+              <span>GitHub</span>
               <ArrowUpRightIcon />
             </a>
           </div>
