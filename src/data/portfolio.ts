@@ -152,6 +152,7 @@ export const IDENTITY = {
   contact: {
     email: 'mmachian@lakeheadu.ca',
     linkedin: 'https://www.linkedin.com/in/maillesmachiana/',
+    github: 'https://github.com/McMerger',
   },
   experience: [
     {
