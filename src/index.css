@@ -1,0 +1,338 @@
+@import "./fonts.css";
+@import "tailwindcss";
+
+/*
+  The Two-Horizon Gallery — Design Tokens
+  night        #0B0F14  nocturnal gallery ground
+  slate        #1B232C  architectural concrete
+  fog          #9CA8B2  WCAG AA+ secondary ink on dark (>= 7.5:1)
+  bone         #E9E4DA  warm primary ink on dark
+  sodium       #E8A54B  Maputo dusk amber accent
+  sodium-deep  #854D0E  WCAG AA+ burnt ochre on cool paper (5.9:1)
+  paper        #E7E9E6  archival cool paper ground for /short
+  ink          #12161B  primary ink on paper
+  graphite     #485159  WCAG AA+ secondary ink on paper (6.5:1)
+  rule         #C4C9C7  archival 1px hairline divider
+*/
+@theme {
+  --color-night: #0b0f14;
+  --color-slate: #1b232c;
+  --color-fog: #9ca8b2;
+  --color-bone: #e9e4da;
+  --color-sodium: #e8a54b;
+  --color-sodium-deep: #854d0e;
+  --color-paper: #e7e9e6;
+  --color-ink: #12161b;
+  --color-graphite: #485159;
+  --color-rule: #c4c9c7;
+
+  --font-display: "Melodrama", Georgia, serif;
+  --font-body: "Cabinet Grotesk", system-ui, -apple-system, sans-serif;
+  --font-serif: "Zodiak", Georgia, serif;
+  --font-mono: "Azeret Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #0b0f14;
+    color: #e9e4da;
+    caret-color: #e8a54b;
+    scrollbar-color: #36414f #0b0f14;
+    scrollbar-width: thin;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, dd, li, figcaption {
+    text-wrap: pretty;
+  }
+
+  a, button {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #e8a54b;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #e8a54b;
+    color: #0b0f14;
+  }
+}
+
+.paper-surface {
+  position: relative;
+  scrollbar-color: #adb4b2 #e7e9e6;
+  caret-color: #854d0e;
+}
+
+.paper-surface ::selection {
+  background: #12161b;
+  color: #e7e9e6;
+}
+
+.paper-surface :focus-visible {
+  outline-color: #854d0e;
+}
+
+/* Ultra-subtle archival cotton-paper fiber texture on /short */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Nocturnal interlude resets selection & focus back to dark-gallery tokens */
+.nocturnal-band ::selection {
+  background: #e8a54b;
+  color: #0b0f14;
+}
+
+.nocturnal-band :focus-visible {
+  outline-color: #e8a54b;
+}
+
+/* ==================== DISCIPLINED SEMANTIC TYPE RAMP (SYNCED 1:1 WITH DESIGN.MD) ==================== */
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+@utility type-stage {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+@utility type-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+@utility type-subhead {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+@utility type-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.32;
+}
+
+@utility type-lead {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.66;
+}
+
+@utility type-body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.66;
+}
+
+@utility type-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@utility type-telemetry {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== PER-PROJECT NICHE DISPLAY & QUOTE VOICES ==================== */
+/* House architecture (Cabinet Grotesk + Azeret Mono) stays constant; each project bay
+   and monograph plate speaks in a typeface tailored to its domain. */
+
+.voice-house-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* FieldSum — Industrial mechanical trades & verified closeout ledger */
+.voice-fieldsum-title {
+  font-family: "Bespoke Slab", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.voice-fieldsum-quote {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* AFTERLIGHT — 35mm pop-up cinema title card & theatrical credits */
+.voice-afterlight-title {
+  font-family: "Boska", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.voice-afterlight-quote {
+  font-family: "Boska", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+/* Living Flood Map — Civic environmental science & cartographic atlas */
+.voice-floodmap-title {
+  font-family: "Zodiak", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.voice-floodmap-quote {
+  font-family: "Zodiak", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Best of Africa — Sunlit, wide Pan-African contemporary authority */
+.voice-africa-title {
+  font-family: "Panchang", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+.voice-africa-quote {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+/* Creative Studio — Avant-garde visual identity & gallery art direction */
+.voice-studio-title {
+  font-family: "Stardom", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.voice-studio-quote {
+  font-family: "Zodiak", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Studio sub-builds: Storm Proof (utilitarian winter dispatch) & Meraki (fine-art photo) */
+.voice-storm-title {
+  font-family: "Clash Display", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.voice-meraki-title {
+  font-family: "Boska", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft legibility lift over 3D scene without boxed chrome */
+@utility text-lift {
+  text-shadow: 0 2px 18px rgba(5, 8, 13, 0.78);
+}
+
+/* Hairline action link with kinetic exhibition underline */
+.editorial-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-bottom: 3px;
+}
+.editorial-action::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+.editorial-action:hover::after {
+  transform: scaleX(0.42);
+  opacity: 0.9;
+}
+
+/* Bridge mark signal */
+@keyframes signalA {
+  0%, 100% { stroke-dashoffset: 0; }
+  50% { stroke-dashoffset: -10; }
+}
+@keyframes signalB {
+  0%, 100% { stroke-dashoffset: 0; opacity: 0.7; }
+  50% { stroke-dashoffset: 8; opacity: 1; }
+}
+.bridge-wave-1 { stroke-dasharray: 24 4; animation: signalA 4s ease-in-out infinite; }
+.bridge-wave-2 { stroke-dasharray: 18 5; animation: signalB 5s ease-in-out infinite; }
+
+@keyframes carrierPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+.carrier-dot {
+  animation: carrierPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.eq-1 { animation: eq 0.9s ease-in-out infinite; }
+.eq-2 { animation: eq 0.7s ease-in-out infinite 0.15s; }
+.eq-3 { animation: eq 1s ease-in-out infinite 0.3s; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: riseIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bridge-wave-1, .bridge-wave-2, .carrier-dot, .eq-1, .eq-2, .eq-3, .rise-in {
+    animation: none !important;
+  }
+}
+
+@media print {
+  html, body { background: #fff !important; color: #111 !important; }
+  .paper-grain { background-image: none !important; }
+  .nocturnal-band { background: #fff !important; color: #111 !important; border-color: #c4c9c7 !important; }
+  .nocturnal-band * { color: #111 !important; border-color: #c4c9c7 !important; }
+  .no-print { display: none !important; }
+}
