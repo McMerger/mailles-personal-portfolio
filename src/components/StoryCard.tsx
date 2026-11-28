@@ -170,6 +170,15 @@ export const StoryCard: React.FC = () => {
                 <span>LinkedIn</span>
                 <ArrowUpRightIcon />
               </a>
+              <a
+                href={IDENTITY.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-fog hover:text-bone transition-colors"
+              >
+                <span>GitHub</span>
+                <ArrowUpRightIcon />
+              </a>
               <Link
                 to="/short"
                 className="text-fog hover:text-bone transition-colors"

@@ -219,6 +219,15 @@ export const TopHud: React.FC = () => {
                   <span>LinkedIn</span>
                   <ArrowUpRightIcon />
                 </a>
+                <a
+                  href={IDENTITY.contact.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-bone/90 hover:text-sodium transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRightIcon />
+                </a>
               </div>
               <Link
                 to="/short"
